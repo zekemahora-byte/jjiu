@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Signature – Artisan Cake Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #090909;
+  --surface: #141414;
+  --surface-light: #202020;
+  --secondary: #d4a853;
+  --secondary-dark: #a67f3f;
+  --text: #f5e2a8;
+  --muted: #a1a1a1;
+  --accent: #f3e0a2;
+  --panel: #1a1a1a;
+  --wa-green: #25d366;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--primary); color:var(--text); overflow-x:hidden; }
+
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--surface); }
+::-webkit-scrollbar-thumb { background:var(--secondary); border-radius:10px; }
+
+.page-watermark {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:80vw;
+  max-width:900px;
+  height:80vw;
+  max-height:900px;
+  background-image:url('images/logo.png');
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:0.05;
+  z-index:-1;
+  pointer-events:none;
+}
+
+nav {
+  position:fixed; top:0; width:100%; z-index:1000;
+  padding:16px 6%;
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(8,8,8,0.96);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(212,168,83,0.16);
+  transition:all .3s;
+}
+.logo { font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:900; color:var(--secondary); text-decoration:none; }
+.logo span { color:var(--text); }
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a { font-size:.85rem; text-decoration:none; color:var(--text); font-weight:500; letter-spacing:.5px; text-transform:uppercase; transition:color .2s; }
+.nav-links a:hover { color:var(--secondary); }
+.nav-cta { background:var(--secondary); color:#101010; padding:10px 22px; border-radius:50px; text-decoration:none; font-size:.84rem; font-weight:700; transition:all .25s; box-shadow:0 4px 18px rgba(212,168,83,.25); }
+.nav-cta:hover { background:var(--secondary-dark); transform:translateY(-2px); }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:24px; height:2px; background:var(--text); border-radius:2px; transition:all .3s; }
+
+#hero {
+  min-height:100vh;
+  background:linear-gradient(135deg,#080808 0%,#111111 45%,#080808 100%);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden; padding-top:80px;
+}
+.hero-blob { position:absolute; border-radius:50%; filter:blur(60px); pointer-events:none; }
+.hero-blob.b1 { width:600px; height:600px; top:-200px; right:-150px; background:rgba(212,168,83,.12); }
+.hero-blob.b2 { width:450px; height:450px; bottom:-180px; left:-100px; background:rgba(212,168,83,.1); }
+.hero-inner { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; max-width:1200px; width:100%; padding:0 5%; }
+
+.hero-text { animation:fadeUp .9s ease both; }
+.hero-tag { display:inline-block; background:var(--surface-soft); color:var(--secondary); padding:6px 18px; border-radius:50px; font-size:.75rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:18px; }
+.hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.6rem,4.5vw,4.2rem); line-height:1.1; font-weight:900; color:var(--text); margin-bottom:18px; }
+.hero-title em { color:var(--secondary); font-style:italic; }
+.hero-subtitle { font-family:'Cormorant Garamond',serif; font-size:1.18rem; color:var(--muted); line-height:1.75; margin-bottom:34px; font-weight:300; }
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.btn-primary { background:var(--secondary); color:#101010; padding:14px 30px; border-radius:50px; text-decoration:none; font-weight:700; font-size:.92rem; transition:all .3s; box-shadow:0 8px 28px rgba(212,168,83,.35); }
+.btn-primary:hover { background:var(--secondary-dark); transform:translateY(-2px); box-shadow:0 14px 40px rgba(212,168,83,.45); }
+.btn-outline { background:transparent; color:var(--text); padding:14px 30px; border-radius:50px; text-decoration:none; font-weight:600; font-size:.92rem; border:2px solid var(--text); transition:all .3s; }
+.btn-outline:hover { background:var(--text); color:#080808; }
+
+.hero-visual { display:flex; align-items:center; justify-content:center; animation:fadeUp .9s .2s ease both; position:relative; }
+.cake-stage { position:relative; width:420px; height:420px; display:flex; align-items:center; justify-content:center; }
+.glow-ring { position:absolute; border-radius:50%; animation:pulse-ring 3s ease-in-out infinite; }
+.glow-ring:nth-child(1) { width:390px; height:390px; border:2px solid rgba(212,168,83,.18); animation-delay:0s; }
+.glow-ring:nth-child(2) { width:330px; height:330px; border:2px solid rgba(212,168,83,.22); animation-delay:.5s; }
+.glow-ring:nth-child(3) { width:270px; height:270px; border:2px solid rgba(212,168,83,.12); animation-delay:1s; }
+@keyframes pulse-ring { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.05);opacity:1} }
+
+.cake-circle {
+  width:270px; height:270px; border-radius:50%;
+  overflow:hidden; position:relative; z-index:2;
+  box-shadow:0 30px 80px rgba(212,168,83,.25),0 10px 30px rgba(0,0,0,.2);
+  animation:spinY 10s linear infinite;
+  background:linear-gradient(160deg,#111111,#1b1b1b);
+}
+.cake-circle img { width:100%; height:100%; object-fit:cover; }
+@keyframes spinY { 0%{transform:rotateY(0)} 100%{transform:rotateY(360deg)} }
+
+.badge-float { position:absolute; background:rgba(255,255,255,.06); border-radius:14px; padding:9px 15px; box-shadow:0 8px 28px rgba(0,0,0,.18); display:flex; align-items:center; gap:8px; font-size:.78rem; font-weight:600; color:var(--text); animation:floatBadge 4s ease-in-out infinite; white-space:nowrap; }
+.badge-float.bf1 { top:30px; left:-10px; animation-delay:0s; }
+.badge-float.bf2 { bottom:55px; right:-20px; animation-delay:1.5s; }
+.badge-float.bf3 { top:52%; left:-40px; animation-delay:.8s; }
+@keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.marquee-strip {
+  position:relative;
+  background:rgba(212,168,83,.08);
+  border:1px solid rgba(212,168,83,.18);
+  border-radius:999px;
+  padding:16px 0;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+}
+.marquee-strip::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0));
+  pointer-events:none;
+}
+.marquee-inner {
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  animation:marquee 18s linear infinite;
+}
+.marquee-item {
+  color:var(--text);
+  font-size:.9rem;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:10px 18px;
+  border-radius:999px;
+  background:rgba(8,8,8,.18);
+  box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+.marquee-dot {
+  color:rgba(245,226,168,.7);
+  padding:0 8px;
+}
+@keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+section { padding:90px 6%; }
+.section-label { font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:3px; color:var(--secondary); margin-bottom:10px; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3.2vw,2.8rem); font-weight:900; color:var(--text); line-height:1.2; margin-bottom:14px; }
+.section-title em { color:var(--secondary); font-style:italic; }
+.section-sub { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--muted); font-weight:300; line-height:1.7; }
+
+#menu { background:var(--surface-light); }
+.menu-header { text-align:center; margin-bottom:50px; }
+.menu-header .section-sub { max-width:480px; margin:0 auto; }
+.menu-cats { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:44px; }
+.cat-btn { padding:9px 22px; border-radius:50px; border:2px solid rgba(212,168,83,.3); background:var(--surface); color:var(--text); font-family:'DM Sans',sans-serif; font-size:.83rem; font-weight:500; cursor:pointer; transition:all .25s; }
+.cat-btn.active,.cat-btn:hover { background:var(--secondary); color:#101010; border-color:var(--secondary); box-shadow:0 4px 18px rgba(212,168,83,.28); }
+.menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:26px; max-width:1200px; margin:0 auto; }
+.menu-card { background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 4px 18px rgba(0,0,0,.06); transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s; position:relative; }
+.menu-card:hover { transform:translateY(-10px) scale(1.01); box-shadow:0 22px 55px rgba(212,168,83,.18); }
+.menu-card.hidden { display:none; }
+.card-img { position:relative; overflow:hidden; height:180px; }
+.card-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.menu-card:hover .card-img img { transform:scale(1.08); }
+.card-badge { position:absolute; top:13px; left:13px; color:#fff; font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; padding:4px 11px; border-radius:50px; }
+.card-badge.bestseller { background:var(--secondary); }
+.card-badge.newbadge { background:var(--secondary-dark); }
+.card-badge.seasonal { background:var(--surface-soft); }
+.card-body { padding:18px 20px 20px; }
+.card-name { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:#1a1a1a; margin-bottom:5px; }
+.card-desc { font-size:.8rem; color:#555; line-height:1.55; margin-bottom:14px; }
+.card-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.card-price { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--secondary); }
+.card-price small { font-size:.75rem; color:#060606; font-weight:400; display:block; font-family:'DM Sans',sans-serif; }
+.card-order { background:var(--secondary); color:#101010; border:none; padding:9px 17px; border-radius:50px; font-size:.78rem; font-weight:600; cursor:pointer; transition:all .2s; text-decoration:none; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.card-order:hover { background:var(--secondary-dark); transform:scale(1.05); }
+
+#about { background:var(--surface); position:relative; overflow:hidden; }
+.about-inner { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:70px; max-width:1200px; margin:0 auto; position:relative; }
+.about-text .section-label { color:var(--secondary); }
+.about-text .section-title { color:#fff; }
+.about-text .section-sub { color:rgba(245,226,168,.78); margin-bottom:30px; }
+.about-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:36px; }
+.stat-box { text-align:center; padding:20px 10px; background:rgba(255,255,255,.06); border-radius:16px; border:1px solid rgba(255,255,255,.08); }
+.stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--secondary); }
+.stat-label { font-size:.75rem; color:rgba(255,255,255,.55); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+.about-img { border-radius:24px; overflow:hidden; height:380px; box-shadow:0 30px 70px rgba(0,0,0,.4); }
+.about-img img { width:100%; height:100%; object-fit:cover; }
+
+#testimonials { background:var(--surface-light); }
+.testi-header { text-align:center; margin-bottom:50px; }
+.testi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:24px; max-width:1100px; margin:0 auto; }
+.testi-card { background:var(--surface); border-radius:20px; padding:28px; box-shadow:0 4px 18px rgba(0,0,0,.18); border:1px solid rgba(212,168,83,.08); }
+.testi-stars { color:var(--secondary); font-size:1rem; margin-bottom:14px; letter-spacing:2px; }
+.testi-text { font-family:'Cormorant Garamond',serif; font-size:1.05rem; line-height:1.7; color:var(--text); margin-bottom:18px; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-avatar { width:42px; height:42px; border-radius:50%; background:rgba(212,168,83,.14); display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+.testi-name { font-weight:600; font-size:.88rem; color:var(--text); }
+.testi-sub { font-size:.75rem; color:var(--muted); }
+
+#contact { background:var(--surface-light); }
+.contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:70px; max-width:1100px; margin:0 auto; }
+.contact-items { display:flex; flex-direction:column; gap:18px; margin-top:28px; }
+.contact-item { display:flex; align-items:flex-start; gap:14px; }
+.contact-icon { width:44px; height:44px; border-radius:12px; background:rgba(212,168,83,.14); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.contact-detail h4 { font-weight:600; font-size:.9rem; color:var(--text); margin-bottom:2px; }
+.contact-detail p { font-size:.83rem; color:var(--muted); line-height:1.5; }
+.contact-form { background:var(--surface); border-radius:24px; padding:36px; box-shadow:0 8px 30px rgba(0,0,0,.18); }
+.contact-form h3 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--text); margin-bottom:24px; }
+.form-group { margin-bottom:18px; }
+.form-group label { display:block; font-size:.8rem; font-weight:500; color:var(--text); margin-bottom:7px; text-transform:uppercase; letter-spacing:.5px; }
+.form-group input,.form-group textarea,.form-group select { width:100%; padding:12px 16px; border:1.5px solid rgba(212,168,83,.2); border-radius:12px; font-family:'DM Sans',sans-serif; font-size:.9rem; color:var(--text); background:var(--primary); outline:none; transition:border .25s; appearance:none; }
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--secondary); }
+.form-group textarea { height:110px; resize:vertical; }
+.form-submit { width:100%; padding:14px; background:var(--secondary); color:#101010; border:none; border-radius:50px; font-family:'DM Sans',sans-serif; font-weight:600; font-size:.95rem; cursor:pointer; transition:all .3s; box-shadow:0 6px 22px rgba(212,168,83,.3); }
+.form-submit:hover { background:var(--secondary-dark); transform:translateY(-2px); }
+
+footer { background:var(--primary); padding:60px 6% 30px; }
+.footer-inner { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:40px; max-width:1200px; margin:0 auto; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.08); }
+.footer-brand .logo { color:var(--secondary); font-size:1.6rem; display:block; text-decoration:none; margin-bottom:14px; }
+.footer-brand p { font-family:'Cormorant Garamond',serif; font-size:1rem; color:rgba(245,226,168,.7); line-height:1.7; margin-bottom:20px; }
+.social-links { display:flex; gap:12px; }
+.social-link { width:38px; height:38px; border-radius:10px; background:rgba(255,255,255,.05); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:1rem; transition:all .2s; }
+.social-link:hover { background:var(--secondary); transform:translateY(-2px); }
+.footer-col h4 { color:#fff; font-size:.82rem; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:18px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col ul li a { color:rgba(255,255,255,.6); text-decoration:none; font-size:.85rem; transition:color .2s; }
+.footer-col ul li a:hover { color:var(--secondary); }
+.footer-bottom { display:flex; align-items:center; justify-content:space-between; padding-top:24px; max-width:1200px; margin:0 auto; }
+.footer-bottom p { color:rgba(255,255,255,.35); font-size:.8rem; }
+.footer-bottom span { color:var(--secondary); }
+
+.wa-float { position:fixed; bottom:28px; right:28px; z-index:999; width:60px; height:60px; border-radius:50%; background:var(--wa-green); display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 6px 24px rgba(37,211,102,.45); transition:transform .3s,box-shadow .3s; }
+.wa-float:hover { transform:scale(1.1) translateY(-3px); box-shadow:0 12px 36px rgba(37,211,102,.6); }
+.wa-float svg { width:32px; height:32px; fill:#fff; }
+.wa-pulse { position:absolute; width:100%; height:100%; border-radius:50%; background:rgba(37,211,102,.4); animation:waPulse 2s ease-out infinite; }
+@keyframes waPulse { 0%{transform:scale(1);opacity:.8} 100%{transform:scale(1.8);opacity:0} }
+.wa-tooltip { position:absolute; right:72px; background:#1a1a1a; color:#fff; padding:8px 14px; border-radius:10px; font-size:.78rem; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .25s; }
+.wa-tooltip::after { content:''; position:absolute; right:-5px; top:50%; transform:translateY(-50%); border:5px solid transparent; border-left-color:#1a1a1a; }
+.wa-float:hover .wa-tooltip { opacity:1; }
+
+.back-top { position:fixed; bottom:100px; right:30px; width:42px; height:42px; background:var(--secondary); border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 16px rgba(212,168,83,.4); opacity:0; pointer-events:none; transition:all .3s; z-index:998; }
+.back-top.visible { opacity:1; pointer-events:all; }
+.back-top svg { width:18px; height:18px; fill:#fff; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+@media(max-width:900px){
+  .hero-inner,.about-inner,.contact-inner { grid-template-columns:1fr; gap:40px; }
+  .hero-visual { order:-1; }
+  .cake-stage { width:300px; height:300px; }
+  .cake-circle { width:200px; height:200px; }
+  .glow-ring:nth-child(1){width:280px;height:280px}
+  .glow-ring:nth-child(2){width:240px;height:240px}
+  .glow-ring:nth-child(3){width:195px;height:195px}
+  .badge-float.bf3 { display:none; }
+  .footer-inner { grid-template-columns:1fr 1fr; }
+  .nav-links,.nav-cta { display:none; }
+  .hamburger { display:flex; }
+}
+@media(max-width:600px){
+  section { padding:70px 5%; }
+  .footer-inner { grid-template-columns:1fr; }
+  .footer-bottom { flex-direction:column; gap:8px; text-align:center; }
+}
+</style>
+</head>
+<body>
+  <div class="page-watermark" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="logo">LeSignature <span>cake studio</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20place%20a%20custom%20cake%20order!" class="nav-cta" target="_blank">Order Now</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">🎂 Handcrafted with Love</div>
+      <h1 class="hero-title">Baked Fresh,<br><em>Delivered Sweet</em></h1>
+      <p class="hero-subtitle">Every cake is a story — layers of passion, cream, and celebration. Custom orders welcome for every milestone.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20of%20black%20forest%20cake." class="btn-outline" target="_blank">Order on WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cake-stage">
+        <div class="glow-ring"></div>
+        <div class="glow-ring"></div>
+        <div class="glow-ring"></div>
+        <div class="cake-circle">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Strawberry Cake">
+        </div>
+        <div class="badge-float bf1"><span>🍓</span> Fresh Strawberry</div>
+        <div class="badge-float bf2"><span>✨</span> Custom Orders</div>
+        <div class="badge-float bf3"><span>🛒</span> Buy Now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">🎂 Fresh Baked Daily</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🍰 Custom Celebration Cakes</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">💝 Made with Love</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🎉 Wedding & Birthday Cakes</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🍓 Premium Ingredients</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🎂 Fresh Baked Daily</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🍰 Custom Celebration Cakes</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">💝 Made with Love</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🎉 Wedding & Birthday Cakes</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🍓 Premium Ingredients</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div class="section-label">Our Menu</div>
+    <h2 class="section-title">Every Slice Tells a <em>Story</em></h2>
+    <p class="section-sub">Handcrafted daily with the finest ingredients. Available in 1kg and ½kg sizes — perfect for every occasion. Custom sizes available on request.</p>
+  </div>
+  <div class="menu-cats">
+    <button class="cat-btn active" onclick="filterMenu('all',this)">All</button>
+    <button class="cat-btn" onclick="filterMenu('signature',this)">Signature</button>
+    <button class="cat-btn" onclick="filterMenu('premium',this)">Premium</button>
+    <button class="cat-btn" onclick="filterMenu('custom',this)">Custom</button>
+  </div>
+  <div class="menu-grid">
+
+    <!-- Signature Cakes -->
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/black.jpg" alt="Black Forest Cake">
+        <span class="card-badge bestseller">Bestseller</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Black Forest Cake</div>
+        <div class="card-desc">Rich chocolate sponge layered with kirsch-soaked cherries, fresh cream & dark chocolate shavings.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Black%20Forest%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/whiteforest.jpg" alt="White Forest Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">White Forest Cake</div>
+        <div class="card-desc">Light vanilla sponge with white chocolate, fresh cherries and whipped cream.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20White%20Forest%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/nut.jpg" alt="Choco Nut Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Choco Nut Cake</div>
+        <div class="card-desc">Decadent chocolate cake loaded with crunchy nuts and rich chocolate ganache.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Choco%20Nut%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/milk.jpg" alt="Milk Chocolate Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Milk Chocolate Cake</div>
+        <div class="card-desc">Smooth milk chocolate layers with creamy frosting and chocolate shavings.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Milk%20Chocolate%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/coffee.jpg" alt="Coffee Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Coffee Cake</div>
+        <div class="card-desc">Rich coffee-infused sponge with coffee buttercream and espresso glaze.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Coffee%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/straw.jpg" alt="Strawberry Cake">
+        <span class="card-badge bestseller">Popular</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Strawberry Cake</div>
+        <div class="card-desc">Fresh strawberry layers with strawberry cream and glazed berries on top.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Strawberry%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/current.jpg" alt="Black Currant Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Black Currant Cake</div>
+        <div class="card-desc">Tangy black currant filling between moist vanilla layers with berry glaze.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Black%20Currant%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/pine.jpg" alt="Pineapple Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Pineapple Cake</div>
+        <div class="card-desc">Tropical pineapple filling with coconut frosting and fresh pineapple chunks.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Pineapple%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/kiwi.jpg" alt="Kiwi Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Kiwi Cake</div>
+        <div class="card-desc">Fresh kiwi layers with kiwi curd filling and green-tinted buttercream.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Kiwi%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/butter.jpg" alt="Butter Scotch Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Butter Scotch Cake</div>
+        <div class="card-desc">Caramel-infused sponge with butterscotch sauce and toffee buttercream.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Butter%20Scotch%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/mango.jpg" alt="Mango Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Mango Cake</div>
+        <div class="card-desc">Sweet mango puree filling with mango buttercream and fresh mango pieces.</div>
+        <div class="card-footer">
+          <div class="card-price">₹400 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Mango%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/german.jpg" alt="German Forest Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">German Forest Cake</div>
+        <div class="card-desc">Traditional German chocolate cake with kirsch, cream and chocolate shavings.</div>
+        <div class="card-footer">
+          <div class="card-price">₹450 <small>1kg · ₹300 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20German%20Forest%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/blue.jpg" alt="Blueberry Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Blueberry Cake</div>
+        <div class="card-desc">Bursting with fresh blueberries in a light vanilla sponge with blueberry compote.</div>
+        <div class="card-footer">
+          <div class="card-price">₹500 <small>1kg · ₹250 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Blueberry%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/truffle.jpg" alt="Chocolate Truffle Cake">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Chocolate Truffle Cake</div>
+        <div class="card-desc">Intense dark chocolate truffle filling with chocolate ganache and truffle pieces.</div>
+        <div class="card-footer">
+          <div class="card-price">₹500 <small>1kg · ₹300 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Chocolate%20Truffle%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="signature">
+      <div class="card-img">
+        <img src="images/oreo.jpg" alt="Oreo Cake">
+        <span class="card-badge newbadge">Trending</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Oreo Cake</div>
+        <div class="card-desc">Chocolate cake layered with crushed Oreos, cookies & cream filling.</div>
+        <div class="card-footer">
+          <div class="card-price">₹600 <small>1kg · ₹350 for ½kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Oreo%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium Collection -->
+    <div class="menu-card reveal" data-cat="premium">
+      <div class="card-img">
+        <img src="images/fresh.jpg" alt="Fresh Fruit Cake">
+        <span class="card-badge seasonal">Premium</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Fresh Fruit Cake</div>
+        <div class="card-desc">Seasonal fresh fruits arranged beautifully on vanilla sponge with fruit glaze.</div>
+        <div class="card-footer">
+          <div class="card-price">₹700 <small>1kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Fresh%20Fruit%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="premium">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&q=80" alt="Kit Kat Cake">
+        <span class="card-badge seasonal">Premium</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Kit Kat Cake</div>
+        <div class="card-desc">Chocolate cake covered with Kit Kat fingers and chocolate wafer decorations.</div>
+        <div class="card-footer">
+          <div class="card-price">₹700 <small>1kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Kit%20Kat%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="premium">
+      <div class="card-img">
+        <img src="images/rainbow.jpg" alt="Rainbow Cake">
+        <span class="card-badge seasonal">Premium</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Rainbow Cake</div>
+        <div class="card-desc">Colorful layered cake with rainbow buttercream and sprinkles.</div>
+        <div class="card-footer">
+          <div class="card-price">₹700 <small>1kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Rainbow%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="premium">
+      <div class="card-img">
+        <img src="images/redvel.jpg" alt="Red Velvet Cake">
+        <span class="card-badge bestseller">Premium</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Red Velvet Cake</div>
+        <div class="card-desc">Velvety crimson layers with cream cheese frosting and chocolate shavings.</div>
+        <div class="card-footer">
+          <div class="card-price">₹800 <small>1kg</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20Red%20Velvet%20Cake." target="_blank">🛒 Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="custom">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=600&q=80" alt="Custom Wedding Cake">
+        <span class="card-badge seasonal">Custom</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Custom Wedding Cake</div>
+        <div class="card-desc">Bespoke multi-tier masterpieces designed for your big day — flavours, décor & sizing fully customised.</div>
+        <div class="card-footer">
+          <div class="card-price">From ₹35,000 <small>Price on request</small></div>
+          <a class="card-order" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20a%20custom%20Wedding%20Cake." target="_blank">💬 Enquire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title" style="color:#fff">Baked from the <em style="color:var(--secondary)">Heart</em></h2>
+      <p class="section-sub">We started LeSignature Cake Studio in a tiny kitchen with one dream — to make every celebration sweeter. Today we bake hundreds of cakes each week, but our passion hasn't changed one bit.</p>
+      <div class="about-stats">
+        <div class="stat-box"><div class="stat-num">5K+</div><div class="stat-label">Cakes Baked</div></div>
+        <div class="stat-box"><div class="stat-num">8+</div><div class="stat-label">Flavours</div></div>
+        <div class="stat-box"><div class="stat-num">4.9★</div><div class="stat-label">Avg Rating</div></div>
+      </div>
+    </div>
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?w=800&q=80" alt="Baker decorating cake">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header reveal">
+    <div class="section-label">Happy Customers</div>
+    <h2 class="section-title">Sweet <em>Reviews</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Ordered the Black Forest cake for my husband's birthday. It was absolutely divine — moist, rich and beautifully packaged. Will definitely order again!"</p>
+      <div class="testi-author"><div class="testi-avatar">👩🏽</div><div><div class="testi-name">Chioma A.</div><div class="testi-sub">Lagos, Nigeria</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The Red Velvet was the star of our wedding! Guests were asking where we got it from all evening. Stunning and delicious — 10/10."</p>
+      <div class="testi-author"><div class="testi-avatar">👨🏾</div><div><div class="testi-name">Emeka O.</div><div class="testi-sub">Abuja, Nigeria</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The cupcakes were insanely good — fluffy, not too sweet, and the frosting was perfect. My kids devoured them before I could even grab one! 😂"</p>
+      <div class="testi-author"><div class="testi-avatar">👩🏿</div><div><div class="testi-name">Adaeze N.</div><div class="testi-sub">Port Harcourt</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Order or <em>Say Hello</em></h2>
+      <p class="section-sub">Whether it's a birthday, wedding or just a Tuesday — we're here to make it sweeter.</p>
+      <div class="contact-items">
+        <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-detail"><h4>Visit Us</h4><p>Le Signature Cake Studio<br>Your Neighborhood Bakery</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-detail"><h4>Call or WhatsApp</h4><p>+91 98409 75781</p></div></div>
+        <div class="contact-item"><div class="contact-icon">⏰</div><div class="contact-detail"><h4>Opening Hours</h4><p>Mon – Sat: 8am – 8pm<br>Sunday: 10am – 5pm</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📧</div><div class="contact-detail"><h4>Email Us</h4><p>hello@lesignaturecakes.com</p></div></div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send a Message</h3>
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="e.g. Amaka Johnson"></div>
+      <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 ..."></div>
+      <div class="form-group"><label>Cake Type</label>
+        <select>
+          <option>Black Forest Cake</option>
+          <option>White Forest Cake</option>
+          <option>Choco Nut Cake</option>
+          <option>Milk Chocolate Cake</option>
+          <option>Coffee Cake</option>
+          <option>Strawberry Cake</option>
+          <option>Black Currant Cake</option>
+          <option>Pineapple Cake</option>
+          <option>Kiwi Cake</option>
+          <option>Butter Scotch Cake</option>
+          <option>Mango Cake</option>
+          <option>German Forest Cake</option>
+          <option>Blueberry Cake</option>
+          <option>Chocolate Truffle Cake</option>
+          <option>Oreo Cake</option>
+          <option>Fresh Fruit Cake</option>
+          <option>Kit Kat Cake</option>
+          <option>Rainbow Cake</option>
+          <option>Red Velvet Cake</option>
+          <option>Custom Order</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your order — date needed, size, any special requests..."></textarea></div>
+      <button class="form-submit" onclick="sendWhatsApp()">Send via WhatsApp 🚀</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#hero" class="logo">LeSignature <span>cake studio</span></a>
+      <p>Baking happiness, one slice at a time. Custom cakes crafted with love for every celebration.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">📸</a>
+        <a href="#" class="social-link" title="Facebook">👤</a>
+        <a href="#" class="social-link" title="TikTok">🎵</a>
+        <a href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20of%20black%20forest%20cake." class="social-link" title="WhatsApp" target="_blank">💬</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Menu</h4><ul><li><a href="#menu">Black Forest</a></li><li><a href="#menu">Strawberry</a></li><li><a href="#menu">Red Velvet</a></li><li><a href="#menu">Oreo Cake</a></li><li><a href="#menu">Custom Cakes</a></li></ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#hero">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">Le Signature Cake Studio</a></li><li><a href="tel:+919840975781">+91 98409 75781</a></li><li><a href="mailto:hello@lesignaturecakes.com">hello@lesignaturecakes.com</a></li><li><a href="#">Mon–Sat: 8am–8pm</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>LeSignature Cake Studio</span>. All rights reserved.</p>
+    <p>Made with <span>♥</span> for cake lovers everywhere</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/9840975781?text=Hi%2C%20I%27d%20like%20to%20order%20a%201kg%20of%20black%20forest%20cake." target="_blank">
+  <div class="wa-pulse"></div>
+  <div class="wa-tooltip">Order on WhatsApp 🎂</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+</a>
+
+<!-- BACK TO TOP -->
+<a class="back-top" id="backTop" href="#hero">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</a>
+
+<script>
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 400);
+});
+
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+function sendWhatsApp() {
+  const name = document.querySelector('input[type=text]').value || 'Customer';
+  const cake = document.querySelector('select').value;
+  const msg  = document.querySelector('textarea').value || 'No extra notes.';
+  const text = encodeURIComponent(`Hi, I'm ${name} and I'd like to order a ${cake}. ${msg}`);
+  window.open(`https://wa.me/9840975781?text=${text}`, '_blank');
+}
+
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  const cta = document.querySelector('.nav-cta');
+  if (!links) return;
+  const open = links.style.display === 'flex';
+  links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(8,8,8,.97);padding:24px;gap:18px;backdrop-filter:blur(18px);border-bottom:1px solid rgba(212,168,83,.15)';
+  if (cta) cta.style.display = open ? '' : 'block';
+}
+
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = window.scrollY > 40 ? '0 4px 30px rgba(0,0,0,.08)' : '';
+});
+</script>
+</body>
+</html>
